@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy New Year 2026</title>
+
+  <style>
+    :root{
+      --bg1:#060818; --bg2:#120b2a;
+      --gold:#ffd166; --pink:#ff4fd8; --cyan:#38e6ff; --violet:#8a5cff;
+      --card: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.18);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:#fff; overflow-x:hidden;
+      background:
+        radial-gradient(1200px 700px at 70% 10%, rgba(56,230,255,.18), transparent 60%),
+        radial-gradient(900px 600px at 20% 30%, rgba(255,79,216,.14), transparent 55%),
+        radial-gradient(900px 700px at 70% 80%, rgba(255,209,102,.12), transparent 60%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+    }
+
+    /* twinkling stars */
+    .stars, .stars2{
+      position:fixed; inset:0; pointer-events:none; z-index:0;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,.9), transparent 60%),
+        radial-gradient(2px 2px at 140px 90px, rgba(255,255,255,.7), transparent 60%),
+        radial-gradient(2px 2px at 260px 160px, rgba(255,255,255,.85), transparent 60%),
+        radial-gradient(2px 2px at 420px 220px, rgba(255,255,255,.6), transparent 60%),
+        radial-gradient(2px 2px at 520px 80px, rgba(255,255,255,.8), transparent 60%);
+      background-size: 600px 260px;
+      opacity:.35;
+      animation: drift 18s linear infinite;
+    }
+    .stars2{
+      opacity:.2; filter: blur(.4px);
+      animation-duration: 30s;
+      transform: scale(1.2);
+    }
+    @keyframes drift { from{background-position:0 0} to{background-position:600px 260px} }
+
+    .wrap{
+      position:relative; z-index:1;
+      max-width: 980px; margin: 0 auto; padding: 28px 16px 50px;
+    }
+
+    header{
+      display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+      margin-top: 8px;
+    }
+
+    .title{
+      line-height:1.05;
+    }
+    .title h1{
+      margin:0;
+      font-size: clamp(34px, 5vw, 62px);
+      letter-spacing:.5px;
+      background: linear-gradient(90deg, var(--gold), var(--cyan), var(--pink), var(--violet));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      text-shadow: 0 0 22px rgba(56,230,255,.12);
+      animation: shimmer 2.2s ease-in-out infinite alternate;
+    }
+    @keyframes shimmer{ from{filter:brightness(1)} to{filter:brightness(1.22)} }
+
+    .title p{
+      margin:10px 0 0; opacity:.88; max-width: 520px;
+    }
+
+    .panel{
+      display:grid; grid-template-columns: 1.2fr .8fr; gap: 16px;
+      margin-top: 18px;
+    }
+    @media (max-width: 860px){
+      .panel{grid-template-columns:1fr}
+    }
+
+    .card{
+      background: var(--card);
+      border:1px solid var(--stroke);
+      border-radius: 18px;
+      padding: 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 60px rgba(0,0,0,.35);
+    }
+
+    .big-year{
+      display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+      margin: 8px 0 6px;
+    }
+    .big-year .y{
+      font-size: clamp(44px, 6vw, 84px);
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-shadow: 0 0 30px rgba(255,79,216,.12);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse{ 0%,100%{transform:scale(1)} 50%{transform:scale(1.03)} }
+
+    .badge{
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.18);
+      font-size: 13px;
+      opacity: .92;
+    }
+
+    .wishes{
+      display:grid; grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px; margin-top: 14px;
+    }
+    @media (max-width: 560px){
+      .wishes{grid-template-columns:1fr}
+    }
+    .wish{
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      padding: 12px 12px 12px;
+      transform: translateY(8px);
+      opacity: 0;
+      transition: transform .6s ease, opacity .6s ease;
+    }
+    .wish.show{
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .wish h3{margin:0 0 6px; font-size: 16px}
+    .wish p{margin:0; opacity:.9; font-size: 14px}
+
+    .actions{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top: 14px;
+    }
+    button{
+      cursor:pointer;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.10);
+      color:#fff;
+      padding: 10px 12px;
+      font-weight: 650;
+      transition: transform .15s ease, background .2s ease;
+    }
+    button:hover{transform: translateY(-1px); background: rgba(255,255,255,.14)}
+    button:active{transform: translateY(0)}
+    .primary{
+      background: linear-gradient(90deg, rgba(56,230,255,.22), rgba(255,79,216,.20));
+    }
+
+    #qrcode{
+      width: 180px; height: 180px;
+      display:grid; place-items:center;
+      margin: 8px auto 10px;
+      padding: 10px;
+      background: rgba(255,255,255,.92);
+      border-radius: 16px;
+      border: 1px solid rgba(0,0,0,.08);
+    }
+    .qr-help{
+      font-size: 13px;
+      opacity: .86;
+      margin: 0;
+      text-align:center;
+    }
+
+    /* fireworks light flash overlay */
+    .flash{
+      position:fixed; inset:0; pointer-events:none; z-index:3;
+      background: radial-gradient(500px 300px at 50% 50%, rgba(255,209,102,.35), transparent 60%);
+      opacity:0;
+      transition: opacity .25s ease;
+      mix-blend-mode: screen;
+    }
+    .flash.on{ opacity:1; }
+
+    footer{opacity:.75; margin-top: 18px; font-size: 12.5px}
+  </style>
+</head>
+
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="flash" id="flash"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>Happy New Year!</h1>
+        <p>Scan the QR to open this page with instant fireworks, sparkling lights, and automatic wishes.</p>
+      </div>
+      <span class="badge" id="modeBadge">Ready to celebrate</span>
+    </header>
+
+    <div class="panel">
+      <section class="card">
+        <div class="big-year">
+          <div class="y">2026</div>
+          <div class="badge">Joy • Health • Success • Peace</div>
+        </div>
+
+        <div class="wishes" id="wishes">
+          <div class="wish"><h3>Peace</h3><p>May your home stay calm, warm, and full of smiles.</p></div>
+          <div class="wish"><h3>Health</h3><p>Wishing you strong days, restful nights, and bright energy.</p></div>
+          <div class="wish"><h3>Success</h3><p>May every effort grow into something you’re proud of.</p></div>
+          <div class="wish"><h3>Love</h3><p>May friendships deepen and family moments feel even sweeter.</p></div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="celebrateBtn">Celebrate now</button>
+          <button id="shareBtn">Share</button>
+        </div>
+
+        <footer>Tip: Put this on hosting (GitHub Pages/Netlify). The QR will work best on a real https link.</footer>
+      </section>
+
+      <aside class="card">
+        <div id="qrcode" aria-label="QR code"></div>
+        <p class="qr-help">Scan this QR. If opened from QR, celebration starts automatically.</p>
+        <div class="actions" style="justify-content:center">
+          <button id="downloadQrBtn">Download QR</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- QR generator (qrcode.js) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Confetti (canvas-confetti) -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+
+  <script>
+    const wishes = Array.from(document.querySelectorAll(".wish"));
+    const badge = document.getElementById("modeBadge");
+    const flash = document.getElementById("flash");
+
+    // Build a link that marks "opened via QR"
+    const baseUrl = window.location.origin + window.location.pathname;
+    const qrUrl = baseUrl + "?from=qr";
+
+    // Generate QR (qrcode.js basic usage)
+    new QRCode(document.getElementById("qrcode"), {
+      text: qrUrl,
+      width: 160,
+      height: 160,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+    function revealWishesStaggered(){
+      wishes.forEach(w => w.classList.remove("show"));
+      wishes.forEach((w, i) => setTimeout(() => w.classList.add("show"), 250 + i * 220));
+    }
+
+    function lightFlash(times=5){
+      let t = 0;
+      const interval = setInterval(() => {
+        flash.classList.toggle("on");
+        t++;
+        if (t >= times*2) {
+          flash.classList.remove("on");
+          clearInterval(interval);
+        }
+      }, 180);
+    }
+
+    // Fireworks-like multi-burst confetti
+    async function fireworksShow(durationMs = 2500){
+      const end = Date.now() + durationMs;
+
+      // respect reduced motion (optional safety)
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) return;
+
+      while (Date.now() < end){
+        confetti({
+          particleCount: 70,
+          spread: 85,
+          startVelocity: 45,
+          ticks: 220,
+          origin: { x: Math.random(), y: Math.random() * 0.35 + 0.05 },
+          colors: ["#ffd166","#38e6ff","#ff4fd8","#8a5cff","#ffffff"]
+        });
+        await sleep(180);
+      }
+
+      // side bursts (grand finale)
+      confetti({ particleCount: 90, angle: 60, spread: 70, origin: { x: 0, y: 0.6 } });
+      confetti({ particleCount: 90, angle: 120, spread: 70, origin: { x: 1, y: 0.6 } });
+    }
+
+    async function autoCelebrate(){
+      badge.textContent = "Celebration mode (opened from QR)";
+      revealWishesStaggered();
+      lightFlash(6);
+      await fireworksShow(2600);
+    }
+
+    // Button manual celebrate
+    document.getElementById("celebrateBtn").addEventListener("click", async () => {
+      badge.textContent = "Celebrating…";
+      revealWishesStaggered();
+      lightFlash(6);
+      await fireworksShow(2600);
+      badge.textContent = "Happy New Year 2026!";
+    });
+
+    // Share
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const shareData = { title: "Happy New Year 2026", text: "Open for fireworks & wishes!", url: qrUrl };
+      try{
+        if (navigator.share) await navigator.share(shareData);
+        else{
+          await navigator.clipboard.writeText(qrUrl);
+          badge.textContent = "Link copied!";
+          setTimeout(()=> badge.textContent="Ready to celebrate", 1300);
+        }
+      }catch(e){}
+    });
+
+    // Download QR (works if the QR is rendered as an img by the library)
+    document.getElementById("downloadQrBtn").addEventListener("click", () => {
+      const img = document.querySelector("#qrcode img");
+      if (!img) { badge.textContent = "QR not ready yet"; return; }
+      const a = document.createElement("a");
+      a.href = img.src;
+      a.download = "new-year-qr.png";
+      a.click();
+    });
+
+    // AUTO start if opened from QR
+    const params = new URLSearchParams(location.search);
+    if (params.get("from") === "qr"){
+      autoCelebrate();
+    } else {
+      revealWishesStaggered(); // normal open still shows wishes nicely
+    }
+  </script>
+</body>
+</html>
